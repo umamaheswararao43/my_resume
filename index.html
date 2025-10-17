@@ -1,0 +1,192 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UmaMaheswaraRao Gajula - Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        h2 {
+            border-bottom: 2px solid #007BFF;
+            padding-bottom: 5px;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul li:before {
+            content: "• ";
+            color: #007BFF;
+        }
+        .contact a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        .contact a:hover {
+            text-decoration: underline;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>UMAMAHESWARARAO GAJULA</h1>
+        <div class="contact">
+            <p>Email: <a href="mailto:rajagajula186@gmail.com">rajagajula186@gmail.com</a> | Phone: +91 93475 11254</p>
+            <p>Address: 1-58, Potlapalem Village, Bander Mandalam, Krishna District, Andhra Pradesh, India - 521001</p>
+            <p>LinkedIn Profile: <a href="https://www.linkedin.com/in/uma-maheswarao-gajula-787195334" target="_blank">https://www.linkedin.com/in/uma-maheswarao-gajula-787195334</a></p>
+        </div>
+
+        <div class="section">
+            <h2>OBJECTIVE</h2>
+            <p>Recent B.Tech graduate in Artificial Intelligence & Machine Learning seeking an opportunity to apply my AI/ML and research skills in a dynamic organization, contributing to innovation and growth.</p>
+        </div>
+
+        <div class="section">
+            <h2>EDUCATION</h2>
+            <ul>
+                <li>B.Tech - Artificial Intelligence & Machine Learning, Sri Vasavi Institute of Engineering & Technology | Expected 2025 | CGPA: 7.2</li>
+                <li>Intermediate - MPC, Sri Chaitanya Junior College | 2019 - 2021</li>
+                <li>SSC, Nellore's Ravindra Bharathi School | 2018 - 2019</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>SKILLS</h2>
+            <ul>
+                <li>Python Programming</li>
+                <li>HTML & CSS (Web Development)</li>
+                <li>Artificial Intelligence & Machine Learning</li>
+                <li>Good Communication Skills</li>
+                <li>C Language - JNNYC (2021)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>CERTIFICATIONS</h2>
+            <ul>
+                <li>Python Full-Stack Development - Durga Soft (2024)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>PROJECTS</h2>
+            <ul>
+                <li>Title: Smart Agriculture Chatbot (Final Year Project, 2025) - Developed an AI-powered chatbot to assist farmers with crop information, pest control, and weather updates.</li>
+                <li>Title: Image Classification Using Deep Learning (Mini Project, 2024) - Built a Convolutional Neural Network (CNN) for image recognition and classification tasks.</li>
+                <li>Title: Supermarket Billing System Using Python (Mini Project, 2025) - Designed and implemented an automated billing system using Python.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>INTERNSHIPS</h2>
+            <ul>
+                <li>AI-ML Virtual Internship | AICTE | Jul 2024 - Sep 2024</li>
+                <li>Data Engineering Virtual Internship | AICTE | Apr 2024 - Jun 2024</li>
+                <li>Cybersecurity Virtual Internship | AICTE | May 2023 - Jun 2023</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>ACHIEVEMENTS</h2>
+            <ul>
+                <li>Best Outgoing Student - School (2019)</li>
+                <li>Recognized by APSSDC for academic excellence at Sri Vasavi Institute of Engineering & Technology</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>LANGUAGES</h2>
+            <ul>
+                <li>English (Professional), Hindi (Limited Working), Telugu (Native)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>INTERESTS</h2>
+            <ul>
+                <li>Editing and Proofreading</li>
+            </ul>
+        </div>
+
+        <button onclick="alert('Thank you for visiting my portfolio!')">Contact Me</button>
+    </div>
+
+    <script>
+        // Simple interactivity: Scroll to section on button click
+        document.querySelectorAll('h2').forEach(header => {
+            header.addEventListener('click', () => {
+                header.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
